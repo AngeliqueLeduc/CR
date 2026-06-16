@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Bougies Paula · Rentabilité</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffb6d2">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bougies Paula">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f2f2f7;color:#1c1c1e;font-size:16px}
+.app{max-width:420px;margin:0 auto;padding:1rem}
+h1.titre{font-size:20px;font-weight:600;color:#1c1c1e;text-align:center;margin-bottom:4px}
+p.sous{font-size:13px;color:#6c6c70;text-align:center;margin-bottom:1rem}
+.onglets{display:flex;gap:6px;margin-bottom:1rem}
+.onglet{flex:1;padding:10px;border-radius:10px;border:1.5px solid #d1d1d6;background:#fff;font-size:14px;font-weight:500;color:#6c6c70;cursor:pointer;text-align:center}
+.onglet.actif{background:#ff1493;color:#fff;border-color:#ff1493}
+.page{display:none}
+.page.visible{display:block}
+.bloc{background:#fff;border-radius:12px;padding:1rem;margin-bottom:1rem;box-shadow:0 1px 3px rgba(0,0,0,0.07)}
+.bloc-titre{font-size:11px;font-weight:600;color:#6c6c70;text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px}
+.ligne{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}
+.ligne:last-child{margin-bottom:0}
+.ligne label{font-size:15px;color:#1c1c1e;flex:1;line-height:1.3}
+.ligne label small{display:block;font-size:12px;color:#6c6c70;margin-top:1px}
+.saisie{display:flex;align-items:center;background:#f2f2f7;border-radius:8px;overflow:hidden;border:1px solid #e5e5ea}
+.saisie input{border:none;background:transparent;width:72px;padding:9px 6px;font-size:15px;color:#1c1c1e;text-align:right;outline:none;-webkit-appearance:none;appearance:none}
+.saisie .unite{padding:0 9px 0 3px;font-size:12px;color:#6c6c70;white-space:nowrap}
+select{width:100%;padding:10px;font-size:15px;border:1px solid #e5e5ea;border-radius:8px;background:#f2f2f7;color:#1c1c1e;outline:none;margin-bottom:10px;-webkit-appearance:none;appearance:none}
+.sep{height:1px;background:#e5e5ea;margin:12px 0}
+.btn{width:100%;padding:14px;font-size:16px;font-weight:600;border-radius:10px;border:none;background:#ff1493;color:#fff;cursor:pointer;margin-bottom:1rem;-webkit-tap-highlight-color:transparent}
+.btn:active{background:#cc0070}
+.grille{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1rem}
+.carte{background:#fff;border-radius:10px;padding:12px;box-shadow:0 1px 3px rgba(0,0,0,0.07)}
+.carte .etiq{font-size:11px;color:#6c6c70;margin-bottom:4px}
+.carte .val{font-size:22px;font-weight:600;color:#1c1c1e}
+.carte .sous-val{font-size:11px;color:#6c6c70;margin-top:2px}
+.carte.vert .val{color:#34c759}
+.carte.orange .val{color:#ff9500}
+.carte.rouge .val{color:#ff3b30}
+.alerte{background:#fff3cd;border-left:4px solid #ff9500;border-radius:8px;padding:10px 12px;font-size:13px;color:#7a4f00;margin-bottom:1rem}
+.detail-ligne{display:flex;justify-content:space-between;font-size:14px;padding:7px 0;border-bottom:1px solid #f2f2f7}
+.detail-ligne:last-child{border-bottom:none}
+.dk{color:#6c6c70}
+.dv{font-weight:500;color:#1c1c1e}
+.conseils{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.conseil-carte{background:#f2f2f7;border-radius:8px;padding:10px;text-align:center}
+.conseil-carte.actuel{background:#ffe4f0;border:1.5px solid #ff1493}
+.conseil-carte .ce{font-size:11px;color:#6c6c70;margin-bottom:4px}
+.conseil-carte .cv{font-size:16px;font-weight:600;color:#1c1c1e}
+.conseil-carte.actuel .cv{color:#ff1493}
+.pm-nb{font-size:32px;font-weight:700;color:#ff1493;margin:4px 0}
+.pm-txt{font-size:13px;color:#6c6c70;margin-bottom:10px}
+.sc-grille{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.sc{background:#f2f2f7;border-radius:8px;padding:10px 12px}
+.sc .slbl{font-size:11px;color:#6c6c70;margin-bottom:2px}
+.sc .sval{font-size:14px;font-weight:600;color:#1c1c1e}
+#zone_boutique,#zone_boutique2{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1 class="titre">🕯️ Bougies Paula</h1>
+  <p class="sous">Calculateur de rentabilité</p>
+
+  <div class="onglets">
+    <button class="onglet actif" onclick="afficherPage('formats',this)">Mes formats</button>
+    <button class="onglet" onclick="afficherPage('mesure',this)">Sur mesure</button>
+  </div>
+
+  <!-- PAGE 1 : FORMATS FIXES -->
+  <div class="page visible" id="page-formats">
+    <div class="bloc">
+      <div class="bloc-titre">Format du produit</div>
+      <select id="format" onchange="changerFormat()">
+        <option value="4,20">Pot · 4 fleurs · 20 €</option>
+        <option value="5,25">Coupelle · 5 fleurs · 25 €</option>
+        <option value="8,30">Composition · 8 fleurs · 30 €</option>
+        <option value="11,35">Bouquet rond · 11 fleurs · 35 €</option>
+      </select>
+      <div class="ligne"><label>Nombre de fleurs</label><div class="saisie"><input type="number" id="nb_fleurs" value="4" step="1" inputmode="numeric"><span class="unite">fl.</span></div></div>
+      <div class="ligne"><label>Prix de vente</label><div class="saisie"><input type="number" id="prix" value="20" step="0.50" inputmode="decimal"><span class="unite">€</span></div></div>
+    </div>
+    <div class="bloc">
+      <div class="bloc-titre">Matières premières</div>
+      <div class="ligne"><label>Prix de la cire<small>par kilo</small></label><div class="saisie"><input type="number" id="px_cire" value="6.55" step="0.05" inputmode="decimal"><span class="unite">€/kg</span></div></div>
+      <div class="ligne"><label>Poids moyen d'une fleur</label><div class="saisie"><input type="number" id="poids" value="35" step="1" inputmode="numeric"><span class="unite">g</span></div></div>
+      <div class="ligne"><label>Mèche par fleur<small>22,90 € / 50 m</small></label><div class="saisie"><input type="number" id="meche" value="4" step="0.5" inputmode="decimal"><span class="unite">cm</span></div></div>
+      <div class="ligne"><label>Contenant plâtre<small>16,50 € / 72 contenants</small></label><div class="saisie"><input type="number" id="platre" value="0.23" step="0.01" inputmode="decimal"><span class="unite">€</span></div></div>
+      <div class="sep"></div>
+      <div class="ligne"><label>Taux horaire</label><div class="saisie"><input type="number" id="taux" value="25" step="1" inputmode="numeric"><span class="unite">€/h</span></div></div>
+      <div class="ligne"><label>Coulage / démoulage<small>pour 36 fleurs</small></label><div class="saisie"><input type="number" id="t_coulage" value="30" step="1" inputmode="numeric"><span class="unite">min</span></div></div>
+      <div class="ligne"><label>Temps assemblage</label><div class="saisie"><input type="number" id="t_asm" value="5" step="1" inputmode="numeric"><span class="unite">min</span></div></div>
+    </div>
+    <div class="bloc">
+      <div class="bloc-titre">Mode de vente</div>
+      <select id="mode_vente" onchange="toggleBoutique()">
+        <option value="direct">Vente directe</option>
+        <option value="boutique">Via boutique</option>
+      </select>
+      <div id="zone_boutique">
+        <div class="ligne"><label>Commission</label><div class="saisie"><input type="number" id="commission" value="30" step="1" inputmode="numeric"><span class="unite">%</span></div></div>
+        <div class="ligne"><label>Loyer mensuel fixe</label><div class="saisie"><input type="number" id="loyer" value="81" step="1" inputmode="numeric"><span class="unite">€</span></div></div>
+      </div>
+    </div>
+    <button class="btn" onclick="calc()">Calculer</button>
+    <div id="zone_alerte" style="display:none" class="alerte"></div>
+    <div class="grille">
+      <div class="carte" id="c_cout"><div class="etiq">Coût de revient</div><div class="val" id="v_cout">—</div><div class="sous-val">hors loyer</div></div>
+      <div class="carte" id="c_marge"><div class="etiq">Marge nette</div><div class="val" id="v_marge">—</div><div class="sous-val">hors loyer</div></div>
+      <div class="carte" id="c_taux"><div class="etiq">Taux de marge</div><div class="val" id="v_taux">—</div><div class="sous-val">sur coût</div></div>
+      <div class="carte" id="c_multi"><div class="etiq">Coefficient</div><div class="val" id="v_multi">—</div><div class="sous-val">prix / coût</div></div>
+    </div>
+    <div class="bloc" id="zone_detail" style="display:none">
+      <div class="bloc-titre">Détail du coût</div>
+      <div class="detail-ligne"><span class="dk">Cire (<span id="d_poids_lbl">—</span>)</span><span class="dv" id="d_cire">—</span></div>
+      <div class="detail-ligne"><span class="dk">Mèche coton</span><span class="dv" id="d_meche">—</span></div>
+      <div class="detail-ligne"><span class="dk">Contenant plâtre</span><span class="dv" id="d_platre_v">—</span></div>
+      <div class="detail-ligne"><span class="dk">Main d'œuvre coulage</span><span class="dv" id="d_mo_c">—</span></div>
+      <div class="detail-ligne"><span class="dk">Main d'œuvre assemblage</span><span class="dv" id="d_mo_a">—</span></div>
+      <div class="detail-ligne" id="row_comm" style="display:none"><span class="dk">Commission boutique</span><span class="dv" id="d_comm">—</span></div>
+      <div class="sep"></div>
+      <div class="detail-ligne"><span class="dk" style="font-weight:600;color:#1c1c1e">Coût total</span><span class="dv" id="d_total">—</span></div>
+      <div class="detail-ligne"><span class="dk" style="font-weight:600;color:#1c1c1e">Marge nette</span><span class="dv" id="d_marge_v">—</span></div>
+    </div>
+    <div class="bloc" id="zone_pm" style="display:none">
+      <div class="bloc-titre">Point mort · loyer</div>
+      <div class="pm-nb" id="pm_nb">—</div>
+      <div class="pm-txt" id="pm_txt">—</div>
+      <div class="sc-grille">
+        <div class="sc"><div class="slbl">10 ventes/mois</div><div class="sval" id="sc_10">—</div><div style="font-size:11px;color:#6c6c70">loyer/unité</div></div>
+        <div class="sc"><div class="slbl">20 ventes/mois</div><div class="sval" id="sc_20">—</div><div style="font-size:11px;color:#6c6c70">loyer/unité</div></div>
+        <div class="sc"><div class="slbl">30 ventes/mois</div><div class="sval" id="sc_30">—</div><div style="font-size:11px;color:#6c6c70">loyer/unité</div></div>
+        <div class="sc"><div class="slbl">40 ventes/mois</div><div class="sval" id="sc_40">—</div><div style="font-size:11px;color:#6c6c70">loyer/unité</div></div>
+      </div>
+    </div>
+    <div class="bloc" id="zone_conseils" style="display:none">
+      <div class="bloc-titre">Prix conseillés</div>
+      <div class="conseils">
+        <div class="conseil-carte"><div class="ce">Seuil min (×1,5)</div><div class="cv" id="p_min">—</div></div>
+        <div class="conseil-carte"><div class="ce">Recommandé (×2,5)</div><div class="cv" id="p_rec">—</div></div>
+        <div class="conseil-carte"><div class="ce">Confort (×3)</div><div class="cv" id="p_conf">—</div></div>
+        <div class="conseil-carte actuel"><div class="ce">Ton prix actuel</div><div class="cv" id="p_actuel">—</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2 : SUR MESURE -->
+  <div class="page" id="page-mesure">
+    <div class="bloc">
+      <div class="bloc-titre">Ce bouquet</div>
+      <div class="ligne"><label>Poids total des fleurs<small>toutes fleurs confondues</small></label><div class="saisie"><input type="number" id="m_poids_total" value="200" step="5" inputmode="numeric"><span class="unite">g</span></div></div>
+      <div class="ligne"><label>Nombre de fleurs<small>pour le calcul de la mèche</small></label><div class="saisie"><input type="number" id="m_nb_fleurs" value="6" step="1" inputmode="numeric"><span class="unite">fl.</span></div></div>
+      <div class="ligne"><label>Prix de vente</label><div class="saisie"><input type="number" id="m_prix" value="28" step="0.50" inputmode="decimal"><span class="unite">€</span></div></div>
+    </div>
+    <div class="bloc">
+      <div class="bloc-titre">Matières · paramètres</div>
+      <div class="ligne"><label>Prix de la cire<small>par kilo</small></label><div class="saisie"><input type="number" id="m_px_cire" value="6.55" step="0.05" inputmode="decimal"><span class="unite">€/kg</span></div></div>
+      <div class="ligne"><label>Mèche par fleur<small>22,90 € / 50 m</small></label><div class="saisie"><input type="number" id="m_meche" value="4" step="0.5" inputmode="decimal"><span class="unite">cm</span></div></div>
+      <div class="ligne"><label>Contenant plâtre</label><div class="saisie"><input type="number" id="m_platre" value="0.23" step="0.01" inputmode="decimal"><span class="unite">€</span></div></div>
+      <div class="sep"></div>
+      <div class="ligne"><label>Taux horaire</label><div class="saisie"><input type="number" id="m_taux" value="25" step="1" inputmode="numeric"><span class="unite">€/h</span></div></div>
+      <div class="ligne"><label>Coulage / démoulage<small>pour 36 fleurs</small></label><div class="saisie"><input type="number" id="m_t_coulage" value="30" step="1" inputmode="numeric"><span class="unite">min</span></div></div>
+      <div class="ligne"><label>Temps assemblage</label><div class="saisie"><input type="number" id="m_t_asm" value="5" step="1" inputmode="numeric"><span class="unite">min</span></div></div>
+    </div>
+    <div class="bloc">
+      <div class="bloc-titre">Mode de vente</div>
+      <select id="m_mode_vente" onchange="toggleBoutique2()">
+        <option value="direct">Vente directe</option>
+        <option value="boutique">Via boutique</option>
+      </select>
+      <div id="zone_boutique2">
+        <div class="ligne"><label>Commission</label><div class="saisie"><input type="number" id="m_commission" value="30" step="1" inputmode="numeric"><span class="unite">%</span></div></div>
+        <div class="ligne"><label>Loyer mensuel fixe</label><div class="saisie"><input type="number" id="m_loyer" value="81" step="1" inputmode="numeric"><span class="unite">€</span></div></div>
+      </div>
+    </div>
+    <button class="btn" onclick="calcMesure()">Calculer</button>
+    <div id="m_zone_alerte" style="display:none" class="alerte"></div>
+    <div class="grille">
+      <div class="carte" id="m_c_cout"><div class="etiq">Coût de revient</div><div class="val" id="m_v_cout">—</div><div class="sous-val">hors loyer</div></div>
+      <div class="carte" id="m_c_marge"><div class="etiq">Marge nette</div><div class="val" id="m_v_marge">—</div><div class="sous-val">hors loyer</div></div>
+      <div class="carte" id="m_c_taux"><div class="etiq">Taux de marge</div><div class="val" id="m_v_taux">—</div><div class="sous-val">sur coût</div></div>
+      <div class="carte" id="m_c_multi"><div class="etiq">Coefficient</div><div class="val" id="m_v_multi">—</div><div class="sous-val">prix / coût</div></div>
+    </div>
+    <div class="bloc" id="m_zone_detail" style="display:none">
+      <div class="bloc-titre">Détail du coût</div>
+      <div class="detail-ligne"><span class="dk">Cire (<span id="m_d_poids_lbl">—</span>)</span><span class="dv" id="m_d_cire">—</span></div>
+      <div class="detail-ligne"><span class="dk">Mèche coton</span><span class="dv" id="m_d_meche">—</span></div>
+      <div class="detail-ligne"><span class="dk">Contenant plâtre</span><span class="dv" id="m_d_platre_v">—</span></div>
+      <div class="detail-ligne"><span class="dk">Main d'œuvre coulage</span><span class="dv" id="m_d_mo_c">—</span></div>
+      <div class="detail-ligne"><span class="dk">Main d'œuvre assemblage</span><span class="dv" id="m_d_mo_a">—</span></div>
+      <div class="detail-ligne" id="m_row_comm" style="display:none"><span class="dk">Commission boutique</span><span class="dv" id="m_d_comm">—</span></div>
+      <div class="sep"></div>
+      <div class="detail-ligne"><span class="dk" style="font-weight:600;color:#1c1c1e">Coût total</span><span class="dv" id="m_d_total">—</span></div>
+      <div class="detail-ligne"><span class="dk" style="font-weight:600;color:#1c1c1e">Marge nette</span><span class="dv" id="m_d_marge_v">—</span></div>
+    </div>
+    <div class="bloc" id="m_zone_pm" style="display:none">
+      <div class="bloc-titre">Point mort · loyer</div>
+      <div class="pm-nb" id="m_pm_nb">—</div>
+      <div class="pm-txt" id="m_pm_txt">—</div>
+    </div>
+    <div class="bloc" id="m_zone_conseils" style="display:none">
+      <div class="bloc-titre">Prix conseillés</div>
+      <div class="conseils">
+        <div class="conseil-carte"><div class="ce">Seuil min (×1,5)</div><div class="cv" id="m_p_min">—</div></div>
+        <div class="conseil-carte"><div class="ce">Recommandé (×2,5)</div><div class="cv" id="m_p_rec">—</div></div>
+        <div class="conseil-carte"><div class="ce">Confort (×3)</div><div class="cv" id="m_p_conf">—</div></div>
+        <div class="conseil-carte actuel"><div class="ce">Ton prix</div><div class="cv" id="m_p_actuel">—</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function v(id){return parseFloat(document.getElementById(id).value)||0;}
+function f(n){return n.toFixed(2)+' €';}
+function s(id,val){var e=document.getElementById(id);if(e)e.textContent=val;}
+
+function afficherPage(nom,btn){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('visible');});
+  document.querySelectorAll('.onglet').forEach(function(o){o.classList.remove('actif');});
+  document.getElementById('page-'+nom).classList.add('visible');
+  btn.classList.add('actif');
+}
+function changerFormat(){
+  var sel=document.getElementById('format').value.split(',');
+  document.getElementById('nb_fleurs').value=sel[0];
+  document.getElementById('prix').value=sel[1];
+}
+function toggleBoutique(){
+  document.getElementById('zone_boutique').style.display=document.getElementById('mode_vente').value==='boutique'?'block':'none';
+}
+function toggleBoutique2(){
+  document.getElementById('zone_boutique2').style.display=document.getElementById('m_mode_vente').value==='boutique'?'block':'none';
+}
+function calc(){
+  var pxCire=v('px_cire'),poids=v('poids'),meche=v('meche'),platre=v('platre');
+  var taux=v('taux'),tCoulage=v('t_coulage'),tAsm=v('t_asm');
+  var nbF=v('nb_fleurs'),prix=v('prix');
+  var mode=document.getElementById('mode_vente').value;
+  var comm=v('commission')/100,loyer=v('loyer');
+  var cire=(poids/1000)*pxCire*nbF;
+  var mecheVal=(meche/100)*(22.90/50)*nbF;
+  var moCoulage=(tCoulage/60/36)*taux*nbF;
+  var moAsm=(tAsm/60)*taux;
+  var commVal=mode==='boutique'?prix*comm:0;
+  var coutBase=cire+mecheVal+platre+moCoulage+moAsm;
+  var coutTotal=coutBase+commVal;
+  var marge=prix-coutTotal;
+  var tauxM=coutBase>0?(marge/coutBase)*100:0;
+  var multi=coutBase>0?prix/coutBase:0;
+  s('d_poids_lbl',(poids*nbF).toFixed(0)+' g');
+  s('d_cire',f(cire));s('d_meche',f(mecheVal));s('d_platre_v',f(platre));
+  s('d_mo_c',f(moCoulage));s('d_mo_a',f(moAsm));s('d_comm',f(commVal));
+  s('d_total',f(coutTotal));s('d_marge_v',f(marge));
+  s('v_cout',f(coutTotal));s('v_marge',f(marge));
+  s('v_taux',Math.round(tauxM)+'%');s('v_multi','x '+multi.toFixed(2));
+  document.getElementById('c_marge').className='carte '+(marge>3?'vert':marge>=0?'orange':'rouge');
+  document.getElementById('c_taux').className='carte '+(tauxM>60?'vert':tauxM>=25?'orange':'rouge');
+  document.getElementById('row_comm').style.display=mode==='boutique'?'flex':'none';
+  document.getElementById('zone_detail').style.display='block';
+  document.getElementById('zone_conseils').style.display='block';
+  s('p_min',f(coutTotal*1.5));s('p_rec',f(coutTotal*2.5));s('p_conf',f(coutTotal*3));s('p_actuel',f(prix));
+  var al=document.getElementById('zone_alerte');
+  if(prix<coutTotal*1.5){al.style.display='block';al.textContent='⚠️ Prix trop bas ! Coût : '+f(coutTotal)+'. Seuil min : '+f(coutTotal*1.5)+'.';}
+  else if(prix<coutTotal*2){al.style.display='block';al.textContent='⚠️ Prix un peu juste. Recommandé : '+f(coutTotal*2.5)+'.';}
+  else{al.style.display='none';}
+  var pm=document.getElementById('zone_pm');
+  if(mode==='boutique'&&loyer>0&&marge>0){
+    pm.style.display='block';
+    var pmNb=Math.ceil(loyer/marge);
+    s('pm_nb',pmNb+' ventes');s('pm_txt','pour couvrir les '+loyer.toFixed(0)+' € de loyer');
+    s('sc_10',f(loyer/10));s('sc_20',f(loyer/20));s('sc_30',f(loyer/30));s('sc_40',f(loyer/40));
+  }else{pm.style.display='none';}
+}
+function calcMesure(){
+  var pxCire=v('m_px_cire'),poidsTotal=v('m_poids_total'),nbF=v('m_nb_fleurs');
+  var meche=v('m_meche'),platre=v('m_platre');
+  var taux=v('m_taux'),tCoulage=v('m_t_coulage'),tAsm=v('m_t_asm');
+  var prix=v('m_prix');
+  var mode=document.getElementById('m_mode_vente').value;
+  var comm=v('m_commission')/100,loyer=v('m_loyer');
+  var cire=(poidsTotal/1000)*pxCire;
+  var mecheVal=(meche/100)*(22.90/50)*nbF;
+  var moCoulage=(tCoulage/60/36)*taux*nbF;
+  var moAsm=(tAsm/60)*taux;
+  var commVal=mode==='boutique'?prix*comm:0;
+  var coutBase=cire+mecheVal+platre+moCoulage+moAsm;
+  var coutTotal=coutBase+commVal;
+  var marge=prix-coutTotal;
+  var tauxM=coutBase>0?(marge/coutBase)*100:0;
+  var multi=coutBase>0?prix/coutBase:0;
+  s('m_d_poids_lbl',poidsTotal.toFixed(0)+' g');
+  s('m_d_cire',f(cire));s('m_d_meche',f(mecheVal));s('m_d_platre_v',f(platre));
+  s('m_d_mo_c',f(moCoulage));s('m_d_mo_a',f(moAsm));s('m_d_comm',f(commVal));
+  s('m_d_total',f(coutTotal));s('m_d_marge_v',f(marge));
+  s('m_v_cout',f(coutTotal));s('m_v_marge',f(marge));
+  s('m_v_taux',Math.round(tauxM)+'%');s('m_v_multi','x '+multi.toFixed(2));
+  document.getElementById('m_c_marge').className='carte '+(marge>3?'vert':marge>=0?'orange':'rouge');
+  document.getElementById('m_c_taux').className='carte '+(tauxM>60?'vert':tauxM>=25?'orange':'rouge');
+  document.getElementById('m_row_comm').style.display=mode==='boutique'?'flex':'none';
+  document.getElementById('m_zone_detail').style.display='block';
+  document.getElementById('m_zone_conseils').style.display='block';
+  s('m_p_min',f(coutTotal*1.5));s('m_p_rec',f(coutTotal*2.5));s('m_p_conf',f(coutTotal*3));s('m_p_actuel',f(prix));
+  var al=document.getElementById('m_zone_alerte');
+  if(prix<coutTotal*1.5){al.style.display='block';al.textContent='⚠️ Prix trop bas ! Coût : '+f(coutTotal)+'. Seuil min : '+f(coutTotal*1.5)+'.';}
+  else if(prix<coutTotal*2){al.style.display='block';al.textContent='⚠️ Prix un peu juste. Recommandé : '+f(coutTotal*2.5)+'.';}
+  else{al.style.display='none';}
+  var pm=document.getElementById('m_zone_pm');
+  if(mode==='boutique'&&loyer>0&&marge>0){
+    pm.style.display='block';
+    var pmNb=Math.ceil(loyer/marge);
+    s('m_pm_nb',pmNb+' ventes');s('m_pm_txt','pour couvrir les '+loyer.toFixed(0)+' € de loyer');
+  }else{pm.style.display='none';}
+}
+</script>
+</body>
+</html>
