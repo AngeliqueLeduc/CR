@@ -54,8 +54,14 @@ select{width:100%;padding:11px;font-size:15px;border:1px solid var(--bord);borde
 <div class="bloc"><div class="bloc-titre">Matières premières</div>
 <div class="ligne"><label>Prix de la cire<small>prix payé pour 1 kilo</small></label><div class="saisie"><input id="f_cirekg" type="number" value="6.55" min="0" step="0.01"><span class="unite">€/kg</span></div></div>
 <div class="ligne"><label>Mèche par fleur<small>base : 22,90 € les 50 mètres</small></label><div class="saisie"><input id="f_cm" type="number" value="4" min="0" step="0.5"><span class="unite">cm</span></div></div>
-<div class="ligne"><label>Coût du plâtre<small>pour ce contenant</small></label><div class="saisie"><input id="f_platre" type="number" value="0.23" min="0" step="0.01"><span class="unite">€</span></div></div>
-<div class="ligne"><label>Coût de la Jesmonite<small>laisser 0 si non utilisée</small></label><div class="saisie"><input id="f_jesmonite" type="number" value="0" min="0" step="0.01"><span class="unite">€</span></div></div>
+<div class="sep"></div>
+<div class="bloc-titre" style="margin-bottom:10px">Calcul du coût des contenants</div>
+<div class="ligne"><label>Prix du plâtre<small>prix payé pour 1 kilo</small></label><div class="saisie"><input id="f_platrekg" type="number" value="1.65" min="0" step="0.01"><span class="unite">€/kg</span></div></div>
+<div class="ligne"><label>Quantité de plâtre utilisée<small>pour toute la série fabriquée</small></label><div class="saisie"><input id="f_platre_qte" type="number" value="1" min="0" step="0.01"><span class="unite">kg</span></div></div>
+<div class="ligne"><label>Nombre de pièces en plâtre<small>obtenues avec cette quantité</small></label><div class="saisie"><input id="f_platre_nb" type="number" value="7" min="0" step="1"><span class="unite">pièces</span></div></div>
+<div class="ligne"><label>Prix de la Jesmonite<small>prix payé pour 1 kilo</small></label><div class="saisie"><input id="f_jesmonitekg" type="number" value="0" min="0" step="0.01"><span class="unite">€/kg</span></div></div>
+<div class="ligne"><label>Quantité de Jesmonite utilisée<small>pour toute la série fabriquée</small></label><div class="saisie"><input id="f_jesmonite_qte" type="number" value="1" min="0" step="0.01"><span class="unite">kg</span></div></div>
+<div class="ligne"><label>Nombre de pièces en Jesmonite<small>mettre 0 si non utilisée</small></label><div class="saisie"><input id="f_jesmonite_nb" type="number" value="0" min="0" step="1"><span class="unite">pièces</span></div></div>
 <div class="ligne"><label>Divers<small>papier de soie, pics, fleurs séchées…</small></label><div class="saisie"><input id="f_divers" type="number" value="1.50" min="0" step="0.01"><span class="unite">€</span></div></div>
 </div>
 <div class="bloc"><div class="bloc-titre">Main-d’œuvre</div>
@@ -117,7 +123,10 @@ function calculer(prefix){
  const prix=val(prefix+'_prix'),cireKg=val(prefix+'_cirekg'),nb=val(prefix+'_nb'),cm=val(prefix+'_cm'),mode=document.getElementById(prefix+'_mode').value;
  if(prefix==='f'){
    poidsTotal=val('f_poids')*nb;
-   matieres=[['Cire ('+poidsTotal.toFixed(0)+' g)',poidsTotal/1000*cireKg],['Mèches ('+(nb*cm).toFixed(1)+' cm)',nb*cm/100*PRIX_MECHE_METRE],['Plâtre',val('f_platre')],['Jesmonite',val('f_jesmonite')],['Divers',val('f_divers')]];
+   const platreNb=val('f_platre_nb'),jesmoniteNb=val('f_jesmonite_nb');
+   const coutPlatre=platreNb>0?(val('f_platrekg')*val('f_platre_qte'))/platreNb:0;
+   const coutJesmonite=jesmoniteNb>0?(val('f_jesmonitekg')*val('f_jesmonite_qte'))/jesmoniteNb:0;
+   matieres=[['Cire ('+poidsTotal.toFixed(0)+' g)',poidsTotal/1000*cireKg],['Mèches ('+(nb*cm).toFixed(1)+' cm)',nb*cm/100*PRIX_MECHE_METRE],['Plâtre par pièce',coutPlatre],['Jesmonite par pièce',coutJesmonite],['Divers',val('f_divers')]];
    mainOeuvre=(val('f_t_fleurs')+val('f_t_contenant')+val('f_t_assemblage'))/60*val('f_taux');
  }else{
    poidsTotal=val('b_poids');
@@ -140,9 +149,9 @@ function calculer(prefix){
  <div class="bloc"><div class="bloc-titre">Prix conseillés</div><div class="conseils"><div class="conseil"><div class="ce">Seuil minimum · ×1,5</div><div class="cv">${euro(seuil)}</div></div><div class="conseil"><div class="ce">Recommandé · ×2,5</div><div class="cv">${euro(recommande)}</div></div><div class="conseil"><div class="ce">Confort · ×3</div><div class="cv">${euro(confort)}</div></div><div class="conseil actuel"><div class="ce">Mon prix actuel</div><div class="cv">${euro(prix)}</div></div></div></div>`;
  sauvegarder(false);
 }
-function sauvegarder(message=true){const data={};document.querySelectorAll('input,select').forEach(e=>data[e.id]=e.value);localStorage.setItem('bougiesPaulaRentabiliteV2',JSON.stringify(data));if(message)alert('Données sauvegardées sur cet appareil.');}
-function charger(){try{const data=JSON.parse(localStorage.getItem('bougiesPaulaRentabiliteV2')||'{}');Object.entries(data).forEach(([id,v])=>{const e=document.getElementById(id);if(e)e.value=v});['f','b'].forEach(p=>document.getElementById(p+'_zone_boutique').style.display=document.getElementById(p+'_mode').value==='boutique'?'block':'none');}catch(e){}}
-function reinitialiser(){if(confirm('Effacer toutes les valeurs sauvegardées et remettre les valeurs de départ ?')){localStorage.removeItem('bougiesPaulaRentabiliteV2');location.reload();}}
+function sauvegarder(message=true){const data={};document.querySelectorAll('input,select').forEach(e=>data[e.id]=e.value);localStorage.setItem('bougiesPaulaRentabiliteV3',JSON.stringify(data));if(message)alert('Données sauvegardées sur cet appareil.');}
+function charger(){try{const data=JSON.parse(localStorage.getItem('bougiesPaulaRentabiliteV3')||'{}');Object.entries(data).forEach(([id,v])=>{const e=document.getElementById(id);if(e)e.value=v});['f','b'].forEach(p=>document.getElementById(p+'_zone_boutique').style.display=document.getElementById(p+'_mode').value==='boutique'?'block':'none');}catch(e){}}
+function reinitialiser(){if(confirm('Effacer toutes les valeurs sauvegardées et remettre les valeurs de départ ?')){localStorage.removeItem('bougiesPaulaRentabiliteV3');location.reload();}}
 charger();
 </script>
 </body>
